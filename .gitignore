@@ -1,0 +1,16 @@
+# Exclude compiler output & binaries
+bin/
+obj/
+
+# Exclude old zip releases (should be uploaded to GitHub Releases instead)
+versions/
+
+# Exclude system files & developer IDE settings
+desktop.ini
+.vs/
+*.suo
+*.user
+*.userprefs
+*.pidb
+ipch/
+*.VC.db

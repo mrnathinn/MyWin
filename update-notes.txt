@@ -1,0 +1,47 @@
+===================================================================
+MyWin Update Notes - v2.0.5 (June 23, 2026)
+===================================================================
+
+This release implements major stability enhancements, OS localization compatibility fixes, offline console QR code rendering, and binary footprint cleanup.
+
+Key Changes:
+------------
+1. Binary Cleanup in bin/:
+   - setup.bat now deletes the parent mywin.exe after creating hardlinks/copies, keeping the bin/ folder clean with only the 19 dedicated tool commands.
+
+2. OS Localization Language-Independence:
+   - winports: Rewrote netstat parsing to use a language-agnostic regular expression and a zero/empty foreign port heuristic to identify active listening connections. Added support for UDP active port mapping.
+   - winmonitor: Implemented a WMI query fallback to calculate CPU load when PerformanceCounter initialization fails due to translated OS category names.
+
+3. Native DNS Query Client:
+   - windns: Developed a native C# UDP-based DNS query packet builder and binary response parser to replace fragile nslookup scraping. It supports resolution for A, AAAA, MX, NS, CNAME, and TXT records natively.
+
+4. Console QR Code Rendering:
+   - winwifi and windrop: Added support for fetching and rendering scannable block QR codes directly inside the terminal window using qrenco.de, complete with offline links as a fallback.
+
+===================================================================
+MyWin Update Notes - v2.0.4 (June 23, 2026)
+===================================================================
+
+This release transitions the compilation output directory to bin/, rebrands winneofetch to winfetch, implements a custom stream cipher, and centralizes versioning and author metadata.
+
+Key Changes:
+------------
+1. Build Output Directory Relocation:
+   - Moved all compilation and shortcut links from results/ to bin/.
+   - Updated build.bat, setup.bat, obfuscar.xml, and .gitignore.
+
+2. Command Rebranding:
+   - Rebranded winneofetch to winfetch to prevent potential trademark conflicts.
+   - Renamed neofetch.cs to winfetch.cs and updated routing in main.cs and setup.bat.
+
+3. Custom Stream Cryptography:
+   - wincrypt: Implemented a custom stream cipher derived from password SHA-256 hashing (-ec and -dc options).
+   - Keeps original file shredding and HMAC integrity checks.
+
+4. Centralized Version & Author Info:
+   - Created about.cs containing the centralized version (2.0.4) and author pseudonym.
+   - Refactored all commands to utilize AboutInfo.Print() instead of duplicating local PrintAuthorInfo() methods.
+
+5. Git Automation & Privacy Auto-Publish:
+   - Created publish.bat to automatically wipe all local Git commit history and force-push a single clean initial commit.
