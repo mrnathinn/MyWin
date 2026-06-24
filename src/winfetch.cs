@@ -9,7 +9,7 @@ class Program
 {
     [System.Runtime.InteropServices.DllImport("kernel32.dll")]
     private static extern ulong GetTickCount64();
-    public static void Run(string[] args)
+    static void Main(string[] args)
     {
         if (args.Length > 0 && (args[0] == "--info" || args[0] == "-v" || args[0] == "-i"))
         {
