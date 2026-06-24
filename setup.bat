@@ -26,8 +26,8 @@ for %%c in (clear winadvancedinfo winclipfind wincrypt windns windrop winhash wi
     )
 )
 
-:: Delete mywin.exe so only the specific command files remain in bin/
-if exist mywin.exe del mywin.exe
+:: Keep mywin.exe as the primary router entry point
+echo Kept bin\mywin.exe as the primary BusyBox routing binary.
 
 cd ..
 echo.
