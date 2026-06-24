@@ -14,3 +14,10 @@ desktop.ini
 *.pidb
 ipch/
 *.VC.db
+
+# Exclude local developer tools, configs, and notes
+publish.bat
+antigravity_google_notes.txt
+obfuscar.xml
+.config/
+
