@@ -1,90 +1,144 @@
-# MyWin
-> **A collection of custom command-line utilities for Windows 10/11 Pro**
-> Designed as a single unified BusyBox-style CLI engine.
+# 🛠️ MyWin
+
+> **A premium, high-performance BusyBox-style CLI engine for Windows 10/11 Pro**  
+> Acts as a lightweight, secure utility suite and a muscle-memory bridge for Linux developers in Windows terminal environments.
+
+[![License](https://img.shields.io/badge/license-Proprietary-red.svg)](#)
+[![Version](https://img.shields.io/badge/version-1.0.0--beta-blue.svg)](#)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-cyan.svg)](#)
 
 ---
 
 ## 🚀 About the Project
-This project was born out of a few practical needs when working on Windows terminal environments:
-1. **Muscle Memory Bridge**: If you switch frequently between Linux and Windows, typing commands like `pwd`, `clear`, or `touch` in CMD/PowerShell can be annoying. This tool acts as a bridge so those commands work natively.
-2. **Enhanced CLI Tools**: Windows lacks some lightweight, safe helpers. For example, `wintrash` safely moves files to the Recycle Bin instead of deleting them permanently, and `wincrypt` is a quick local file locker with a file-shredding option.
-3. **BusyBox Architecture**: To keep things clean, all 18+ tools are compiled into a single binary (`mywin.exe`). The program automatically routes execution based on the first argument (e.g. `mywin.exe winfetch`) or if you rename/symlink the binary (e.g. rename it to `winfetch.exe` and run it directly).
+
+When frequently jumping between Linux and Windows terminals, typing commands like `pwd`, `clear`, or `touch` in PowerShell or CMD is a constant source of friction. **MyWin** bridges this gap natively while providing enhanced, secure Windows equivalents for daily sysadmin work.
+
+### Key Architecture Features
+* **BusyBox Design**: All 19 utilities are compiled into a single, compact binary (`mywin.exe`). 
+* **Dual-Routing Styles**:
+  1. **Router Style**: Invoke using the central command: `mywin <command> [args]` (e.g. `mywin fetch`).
+  2. **Symlink / Rename Style**: Rename or symlink `mywin.exe` to `<command>.exe` (e.g. `winfetch.exe`). The program automatically routes execution based on the calling binary's filename.
+* **Consistently Short Aliases**: Every tool supports both its classic Windows prefix (e.g., `winfetch`, `winhash`) and its clean, short alias (e.g., `fetch`, `hash`, `pwd`, `ps`, `sniff`, `dns`) to match Unix muscle memory.
 
 ---
 
-## 📂 Project Structure
+## 📸 Screenshots & Demos
+
+### 1. `winfetch` (Alias: `fetch`)
+Displays a flat, clean ASCII dashboard of system specifications with high-performance diagnostics.
+
+![winfetch Dashboard](docs/images/winfetch.png)
+
+### 2. `winmonitor` (Alias: `monitor`)
+Real-time terminal resource watcher showing CPU/RAM usage and top memory-consuming processes.
+
+![winmonitor System Resource Watcher](docs/images/winmonitor.png)
+
+### 3. `winadvancedinfo` (Alias: `info`)
+In-depth diagnostic utility gathering comprehensive hardware and service logs.
+
+![winadvancedinfo Hardware Diagnostics](docs/images/winadvancedinfo.png)
+
+---
+
+## 🛠️ Utilities Reference & Examples
+
+You can run any command using `mywin <command> [args]`. Below are examples of how they work:
+
+### 1. Checksum Utility (`winhash` / `hash`)
+Fast checksum calculator and verifier supporting MD5, SHA1, SHA256, and SHA512.
+```powershell
+mywin hash -f mywin.exe
+```
+**Output Example**:
 ```text
-CustomTools/
- ├── bin/                    <- Location of compiled mywin.exe and shortcut binaries
- ├── src/                    <- C# Source files (.cs)
- │    ├── main.cs             <- Unified entry point / CLI router
- │    ├── about.cs            <- Centralized versioning & author metadata
- │    ├── clipfind.cs
- │    ├── crypt.cs            <- AES-256 and custom stream cipher file locker
- │    └── ... (other CS files)
- ├── LICENSE                 <- Proprietary License file
- └── README.md               <- Documentation
+File   : mywin.exe
+MD5    : 9e107d9d372bb6826bd81d3542a419d6
+SHA256 : a5f9d8c83e29f3c8378943892019c8f2b2b1a37c9f82d7c9f82d7c9f82d7c9f8
 ```
 
----
+### 2. File Cryptography (`wincrypt` / `crypt`)
+AES-256 (CBC/PKCS7) or Custom CTR XOR stream-cipher file locker with HMAC-SHA256 integrity checks and secure random-byte file shredding.
+```powershell
+mywin crypt -e secret.txt mypassword
+```
+**Output Example**:
+```text
+Shredding original file: secret.txt...
+SUCCESS: File encrypted and original shredded successfully.
+Output: secret.txt.locked
+```
 
-## 🛠️ Utilities Reference
+### 3. Native DNS Benchmark (`windns` / `dns`)
+A native UDP DNS packet builder/parser that resolves DNS queries and benchmarks global servers.
+```powershell
+mywin dns bench google.com
+```
+**Output Example**:
+```text
+Benchmarking DNS Servers for: google.com
+  - Cloudflare (1.1.1.1) : 12 ms
+  - Google (8.8.8.8)     : 18 ms
+  - Quad9 (9.9.9.9)      : 24 ms
+Benchmark complete. Recommended DNS: Cloudflare
+```
 
-You can invoke all commands using: `mywin.exe <command> [arguments]`.  
-If you rename or symlink `mywin.exe` to `<command>.exe` (e.g., `wincrypt.exe`), it runs that command directly without needing the first argument.
+### Full Command Directory
 
-| Command | Option / Args | Description | Example Usage |
+| Command Prefix | Short Alias | Description | Example Usage |
 | :--- | :--- | :--- | :--- |
-| `clear` | None | Clears the command line screen buffer. | `mywin clear` |
-| `winpwd` | `-c`, `--copy` | Displays the current directory path. `-c` copies it to clipboard. | `mywin winpwd -c` |
-| `wintouch` | `-h`, `-c`, `-a`, `-m`, `-d`, `-r` | File/folder creator with customizable timestamps. | `mywin wintouch -d "2026-06-05 12:00:00" file.txt` |
-| `winpaste` | None | Outputs the clipboard text content directly to the console. | `mywin winpaste > output.txt` |
-| `winports` | `-k <port>` | Lists listening ports & process names. `-k` kills the process on that port. | `mywin winports -k 8080` |
-| `wintrash` | `<files>` | Deletes files/folders by moving them to the Recycle Bin. | `mywin wintrash doc.docx` |
-| `winuptime` | None | Displays system uptime and boot time. | `mywin winuptime` |
-| `winclipfind`| `-i <pattern>` | Searches clipboard text for a specific pattern or regex. | `mywin winclipfind "error"` |
-| `winfetch`  | None | Clean ASCII dashboard of system specifications. | `mywin winfetch` |
-| `winwifi` | `-qr <SSID>` | Reveals saved WiFi passwords. `-qr` generates a QR connection link. | `mywin winwifi -qr MyHomeWiFi` |
-| `wincrypt` | `-e`, `-d`, `-ec`, `-dc` | AES-256 or Custom XOR stream cipher file locker with shredding. | `mywin wincrypt -ec secret.txt mypassword` |
-| `winnettool` | `ip`, `speed`, `scan` | Displays public IP (GeoIP), tests internet speed, or scans ports. | `mywin winnettool speed` |
-| `winmonitor` | None | Real-time CPU, RAM load, and top 10 memory processes. | `mywin winmonitor` |
-| `windrop` | `<file> [-p <port>]`| LAN file sharing server with firewalls and active rate limiting. | `mywin windrop file.zip` |
-| `winadvancedinfo`| None | In-depth hardware diagnostics with gradual reveal animation. | `mywin winadvancedinfo` |
-| `winpsx` | `tree`, `find`, `lock`, `kill` | Process hierarchy, process tree killer, and file lock scanner. | `mywin winpsx lock file.xlsx` |
-| `winnettoring`| `-i <ip>`, `-p <proto>`, `--port <num>`, `-x` | Real-time raw IP packet sniffer with Wi-Fi network warning. | `mywin winnettoring -p tcp -x` |
-| `windns` | `resolve`, `bench` | Resolves DNS records and benchmarks global DNS servers. | `mywin windns bench google.com` |
-| `winhash` | `-f <file> [-c <hash>]`, `-d` | Fast checksum calculator and verifier (MD5/SHA1/256/512). | `mywin winhash -f file.exe` |
+| `clear` | `clear` | Clears the command line screen buffer. | `mywin clear` |
+| `winpwd` | `pwd` | Displays the current directory path. | `mywin pwd` |
+| `wintouch` | `touch` | File/folder creator with customizable timestamps. | `mywin touch file.txt` |
+| `winpaste` | `paste` | Outputs the clipboard text content directly to the console. | `mywin paste > output.txt` |
+| `winports` | `ports` | Lists listening ports, active connections, and processes. | `mywin ports -k 8080` |
+| `wintrash` | `trash` | Deletes files by moving them to the Recycle Bin safely. | `mywin trash secret.doc` |
+| `winuptime` | `uptime` | Displays system uptime and boot timestamp. | `mywin uptime` |
+| `winclipfind`| `clipfind` | Searches clipboard text for a specific pattern or regex. | `mywin clipfind "error"` |
+| `winfetch`  | `fetch` | Clean ASCII dashboard of system specifications. | `mywin fetch` |
+| `winwifi` | `wifi` | Reveals saved WiFi passwords and connection QR codes. | `mywin wifi -qr MyHomeWiFi` |
+| `wincrypt` | `crypt` | Secure AES-256 file locker with secure file shredding. | `mywin crypt -e file.txt pwd` |
+| `winnettool` | `net` | Queries public GeoIP info, tests speed, or scans ports. | `mywin net speed` |
+| `winmonitor` | `monitor` | Real-time CPU, RAM load, and top 10 memory processes. | `mywin monitor` |
+| `windrop` | `drop` | Fast HTTP LAN file sharing server with rate limits. | `mywin drop file.zip` |
+| `winadvancedinfo`| `info` | In-depth hardware diagnostics. | `mywin info` |
+| `winpsx` | `ps` | Process hierarchy tree inspector and tree killer. | `mywin ps tree` |
+| `winnettoring`| `sniff` | Real-time raw IP packet sniffer (elevated). | `mywin sniff -p tcp` |
+| `windns` | `dns` | Resolves DNS records and benchmarks global servers. | `mywin dns bench` |
+| `winhash` | `hash` | Fast checksum calculator (MD5, SHA1, SHA256, SHA512). | `mywin hash -f file.exe` |
 
 ---
 
-## 💻 Manual Compilation
+## 🛠️ Compilation & Local Deployment
 
-Compile the entire project into a single binary using the built-in Windows C# compiler:
+### 1. Prerequisites
+MyWin targets **C# 5 / .NET Framework 4.8** to guarantee compatibility out of the box with standard Windows. No modern .NET SDK or runtime is required to compile or run.
 
+### 2. Compiling the Suite
+Run the built-in batch script in your terminal:
 ```cmd
-C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:exe /platform:x64 /out:bin\mywin.exe /r:System.Windows.Forms.dll /r:Microsoft.VisualBasic.dll /r:System.Management.dll src\*.cs
+build.bat
 ```
+This compiles the source code using standard Windows components into `bin\mywin.exe`.
+
+### 3. Installing Environment (BusyBox hardlinks)
+Run the setup script:
+```cmd
+setup.bat
+```
+This compiles the suite and creates hardlink shortcuts (or file copies) in the `bin/` folder for every tool, allowing you to run each tool independently (e.g. run `winfetch.exe` directly).
 
 ---
 
-## 🚀 Global Installation & BusyBox Usage
+## 📦 Releases
 
-### Method 1: Router Style (Single Binary Command)
-1. Copy `bin\mywin.exe` to a directory in your system PATH (like `C:\Windows\System32\`).
-2. Run any command: `mywin <command> [args]` (e.g. `mywin winfetch`).
-
-### Method 2: BusyBox Symlink / Rename Style
-1. Create a renamed copy or a hardlink/symlink of `mywin.exe` for each utility in your PATH (e.g., `wincrypt.exe -> mywin.exe`).
-2. Run the command directly: `wincrypt -ec secret.txt mypassword`. The program automatically routes execution based on the calling binary name.
+Instead of tracking bloated executable binaries in Git, MyWin releases are packaged into clean ZIP archives:
+* Create a local release archive: Run `release.bat`
+* Download pre-compiled binaries: Head over to the [GitHub Releases](https://github.com/mrnathinn/first-repoo/releases) section and download `mywin-v1.0.0-beta.zip`.
 
 ---
 
-## ⚖️ Legal & Privacy Info
+## ⚖️ Technical Disclosures & Documentation
 
-### 1. Privacy Policy Disclosure
-*   **winnettool**: Queries `ipapi.co` via HTTPS to retrieve public IP, city, country, and ISP info. No personally identifiable information (PII) is sent other than the querying IP address.
-*   **windns**: Communicates with public DNS servers (Google, Cloudflare, Quad9, AdGuard) via UDP to benchmark response speeds and resolve records.
-*   This software is run locally and does not collect, store, or transmit any keyboard inputs, clipboard contents, or personal files.
-
-### 2. Third-Party Software Attribution
-*   **Obfuscar**: Used to protect compiled binaries. Licensed under the MIT License. Copyright (c) 2007-2018 Ryan Williams and contributors.
+* **Architecture Specifications**: Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) to understand the router internals and Mermaid routing logic.
+* **Security & Privacy Disclosures**: Check [docs/SECURITY.md](docs/SECURITY.md) for details on cryptography methods (AES, key derivation, shredding), netsh read-only calls, and raw sockets sniffing requirements.
