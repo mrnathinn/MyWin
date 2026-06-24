@@ -1,4 +1,28 @@
 ===================================================================
+MyWin Update Notes - v1.0.0-beta (June 24, 2026)
+===================================================================
+
+This release is the first official public beta version of MyWin (v1.0.0-beta), transforming the repository into a fully integrated, professional-grade portfolio project with a true BusyBox architecture, clean command aliases, extensive documentation, and release packaging.
+
+Key Changes:
+------------
+1. BusyBox Single-Binary Architecture:
+   - Added src/main.cs to serve as the unified CLI routing engine.
+   - Refactored all 19 tools' Program classes and Main methods to public access modifiers so they are compile-time checkable and executable from the router.
+   - Modified build.bat and setup.bat to keep the core mywin.exe and build hardlinks/copies for individual tools.
+
+2. Short Command Aliases:
+   - Command router now accepts both classic prefixed names (e.g. winfetch, winmonitor) and short command aliases (e.g. fetch, monitor, pwd, touch, ps, sniff) to support native Unix muscle memory.
+
+3. Repository & Packaging Standardization:
+   - Untracked compiled executables from Git and configured .gitignore to ensure binary builds do not clutter the source code repository.
+   - Created release.bat to build and package release binaries into mywin-v1.0.0-beta.zip for GitHub Releases.
+
+4. Technical Documentation:
+   - Added docs/ARCHITECTURE.md with Mermaid diagrams illustrating the routing and command execution engine.
+   - Added docs/SECURITY.md documenting cryptography details (AES-256 mode, key derivation, shredding details), network privacy disclosures, and administrative sniffing details.
+
+===================================================================
 MyWin Update Notes - v2.0.5 (June 23, 2026)
 ===================================================================
 

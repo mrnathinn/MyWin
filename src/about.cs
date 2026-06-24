@@ -4,7 +4,7 @@ namespace CustomTools
 {
     public static class AboutInfo
     {
-        public const string CurrentVersion = "2.0.5";
+        public const string CurrentVersion = "1.0.0-beta";
         public const string AuthorPseudonym = "mr.nath1nn";
         public const string CopyrightHolder = "mr.nath1nn";
 
