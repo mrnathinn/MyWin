@@ -4,6 +4,7 @@ obj/
 
 # Exclude old zip releases (should be uploaded to GitHub Releases instead)
 versions/
+*.zip
 
 # Exclude system files & developer IDE settings
 desktop.ini
