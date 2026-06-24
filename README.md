@@ -3,7 +3,7 @@
 > **A premium, high-performance BusyBox-style CLI engine for Windows 10/11 Pro**  
 > Acts as a lightweight, secure utility suite and a muscle-memory bridge for Linux developers in Windows terminal environments.
 
-[![License](https://img.shields.io/badge/license-Proprietary-red.svg)](#)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Version](https://img.shields.io/badge/version-1.0.0--beta-blue.svg)](#)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-cyan.svg)](#)
 

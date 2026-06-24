@@ -23,3 +23,5 @@ obfuscar.xml
 .config/
 scratch/
 
+backup/
+*.bat
