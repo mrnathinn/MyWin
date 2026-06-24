@@ -134,7 +134,7 @@ namespace CustomTools
         {
             Console.ForegroundColor = ConsoleColor.Cyan;
             Console.WriteLine("==================================================");
-            Console.WriteLine("       MyWin Unified CLI Engine (v" + AboutInfo.CurrentVersion + "-beta)");
+            Console.WriteLine("       MyWin Unified CLI Engine (v" + AboutInfo.CurrentVersion + ")");
             Console.WriteLine("           Created by " + AboutInfo.AuthorPseudonym);
             Console.WriteLine("==================================================");
             Console.ResetColor();
