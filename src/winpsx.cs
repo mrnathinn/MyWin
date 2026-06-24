@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.ComTypes;
 
-class Program
+public class Program
 {
     // Restart Manager P/Invoke Definitions for File Lock Finder
     [StructLayout(LayoutKind.Sequential)]
@@ -60,7 +60,7 @@ class Program
                                        ref uint pnProcInfo, [In, Out] RM_PROCESS_INFO[] rgAffectApps,
                                        ref uint lpdwRebootReasons);
 
-    static void Main(string[] args)
+    public static void Main(string[] args)
     {
         if (args.Length > 0 && (args[0] == "--info" || args[0] == "-v" || args[0] == "-i"))
         {

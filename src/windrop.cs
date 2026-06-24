@@ -10,7 +10,7 @@ using System.Security.Principal;
 using System.Runtime.InteropServices;
 using System.Collections.Generic;
 
-class Program
+public class Program
 {
     [StructLayout(LayoutKind.Sequential)]
     public struct MIB_TCPROW
@@ -32,7 +32,7 @@ class Program
     private static readonly Dictionary<string, DateTime> blockedClients = new Dictionary<string, DateTime>();
     private static readonly object rateLimitLock = new object();
 
-    static void Main(string[] args)
+    public static void Main(string[] args)
     {
         try
         {

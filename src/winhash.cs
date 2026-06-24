@@ -6,9 +6,9 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Collections.Generic;
 
-class Program
+public class Program
 {
-    static void Main(string[] args)
+    public static void Main(string[] args)
     {
         try { Console.OutputEncoding = System.Text.Encoding.UTF8; } catch { }
 

@@ -2,9 +2,9 @@ namespace CustomTools.Tools.Clear
 {
     using System;
 
-    class Program
+    public class Program
     {
-        static void Main(string[] args)
+        public static void Main(string[] args)
         {
             if (args.Length > 0 && (args[0] == "--info" || args[0] == "-v" || args[0] == "-i"))
             {

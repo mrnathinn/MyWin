@@ -2,11 +2,11 @@ namespace CustomTools.Tools.Uptime
 {
 using System;
 
-class Program
+public class Program
 {
     [System.Runtime.InteropServices.DllImport("kernel32.dll")]
     private static extern ulong GetTickCount64();
-    static void Main(string[] args)
+    public static void Main(string[] args)
     {
         if (args.Length > 0 && (args[0] == "--info" || args[0] == "-v" || args[0] == "-i"))
         {

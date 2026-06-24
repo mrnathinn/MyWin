@@ -6,9 +6,9 @@ using System.Net;
 
 namespace CustomTools.Tools.Wifi
 {
-    class Program
+    public class Program
     {
-        static void Main(string[] args)
+        public static void Main(string[] args)
         {
             try
             {

@@ -9,14 +9,14 @@ using System.Text;
 using System.Threading;
 using System.Net.NetworkInformation;
 
-class Program
+public class Program
 {
     private static bool keepSniffing = true;
     private static string filterProto = "ALL";
     private static int filterPort = -1;
     private static bool showHexDump = false;
 
-    static void Main(string[] args)
+    public static void Main(string[] args)
     {
         if (args.Length > 0 && (args[0] == "--info" || args[0] == "-v" || args[0] == "-i"))
         {

@@ -7,7 +7,7 @@ using System.Diagnostics;
 using System.Collections.Generic;
 using System.Text;
 
-class Program
+public class Program
 {
     private static readonly Dictionary<string, string> DnsServers = new Dictionary<string, string>
     {
@@ -27,7 +27,7 @@ class Program
         { "AAAA", 28 }
     };
 
-    static void Main(string[] args)
+    public static void Main(string[] args)
     {
         if (args.Length > 0 && (args[0] == "--info" || args[0] == "-v" || args[0] == "-i"))
         {

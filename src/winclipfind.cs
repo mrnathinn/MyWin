@@ -4,10 +4,10 @@ using System;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
-class Program
+public class Program
 {
     [STAThread]
-    static void Main(string[] args)
+    public static void Main(string[] args)
     {
         if (args.Length > 0 && (args[0] == "--info" || args[0] == "-v"))
         {
